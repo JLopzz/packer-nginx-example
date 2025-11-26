@@ -1,0 +1,37 @@
+{
+  "builders": [
+    {
+      "type": "azure-arm",
+      "client_id": "a938f039...",
+      "client_secret": "39Y8Q...",
+      "tenant_id": "950c66f2...",
+      "subscription_id": "5a7bf0b9...",
+
+      "managed_image_resource_group_name": "pruebasGratis",
+      "managed_image_name": "packer2",
+
+      "os_type": "Linux",
+      "image_publisher": "Canonical",
+      "image_offer": "UbuntuServer",
+      "image_sku": "16_04_0-lts-gen2",
+
+      "location": "eastus",
+      "vm_size": "Standard_B1ls"
+    }
+  ],
+  "provisioners": [
+    {
+      "type": "file",
+      "source": "templates/template-pm2-service",
+      "destination": "/tmp/template-pm2-service"
+    }
+  ],
+  "post-processors": [
+    {
+      "type": "shell-local",
+      "tempfile_extension": ".ps1",
+      "execute_command": ["powershell.exe", "{{.Script}}"],
+      "inline": ["powershell -ExecutionPolicy Bypass -File deploy_scripts/deployAZ.ps1"]
+    }
+  ]
+}
